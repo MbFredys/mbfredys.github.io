@@ -1,9 +1,9 @@
 import { useParams, Link } from 'react-router-dom';
 import React, { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { translations, Language, OB_PHONE, secureAtob } from '../constants';
+import { translations, Language } from '../constants';
 import { motion } from 'motion/react';
-import { ArrowLeft, MessageSquare, ShieldCheck, Zap, Cog, Github } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Zap, Cog, Github } from 'lucide-react';
 
 interface ProjectDetailProps {
   lang: Language;
@@ -33,17 +33,6 @@ export default function ProjectDetail({ lang }: ProjectDetailProps) {
       </div>
     );
   }
-
-  const handleContactAction = (type: string, obValue: string, text: string) => {
-    // Basic bot check: Ignore instant clicks
-    if (typeof window !== 'undefined' && (performance.now() < 1000)) return;
-
-    const value = secureAtob(obValue);
-    if (type === 'whatsapp') {
-      const url = `https://wa.me/${value}?text=${encodeURIComponent(text)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-  };
 
   const preventDefaults = (e: React.MouseEvent | React.DragEvent) => {
     e.preventDefault();
@@ -81,7 +70,7 @@ export default function ProjectDetail({ lang }: ProjectDetailProps) {
             {lang === 'en' ? 'Back to Portfolio' : 'Volver al Portafolio'}
           </Link>
           <div className="flex items-center gap-4">
-             <span className="hidden sm:block text-[8px] font-mono uppercase tracking-[0.3em] text-white/20">PCB Design Expert</span>
+             <span className="hidden sm:block text-[8px] font-mono uppercase tracking-[0.3em] text-white/30">Hardware Engineering Project</span>
           </div>
         </div>
       </nav>
@@ -113,14 +102,11 @@ export default function ProjectDetail({ lang }: ProjectDetailProps) {
                   {project.description}
                 </p>
                 
-                <div className="mt-12 flex flex-wrap gap-4">
-                   <button 
-                     onClick={() => handleContactAction('whatsapp', OB_PHONE, `${lang === 'en' ? 'I want to see more about' : 'Quiero ver más sobre'} ${project.title}`)}
-                     className="px-8 py-4 bg-accent text-black font-bold uppercase text-[12px] tracking-widest rounded-2xl hover:scale-105 active:scale-95 transition-all flex items-center gap-3 shadow-[0_10px_40px_rgba(220,38,38,0.3)]"
-                   >
-                     <MessageSquare size={18} />
-                     {lang === 'en' ? 'Discuss This Project' : 'Hablar de este Proyecto'}
-                   </button>
+                <div className="mt-12 max-w-xl rounded-2xl border border-accent/20 bg-accent/5 p-5">
+                   <div className="text-[9px] font-mono font-bold uppercase tracking-[0.3em] text-accent mb-2">
+                     {lang === 'en' ? 'Project status' : 'Estado del proyecto'}
+                   </div>
+                   <p className="text-sm text-white/70 leading-relaxed">{project.status}</p>
                 </div>
               </div>
 
@@ -270,11 +256,11 @@ export default function ProjectDetail({ lang }: ProjectDetailProps) {
                    <div className="grid grid-cols-2 gap-4">
                       <div className="p-4 bg-black/40 rounded-2xl border border-white/5">
                          <div className="text-[9px] font-mono uppercase tracking-widest text-accent mb-1">Status</div>
-                         <div className="text-[12px] font-bold text-white">Production Ready</div>
+                         <div className="text-[12px] font-bold text-white">Design Documentation</div>
                       </div>
                       <div className="p-4 bg-black/40 rounded-2xl border border-white/5">
                          <div className="text-[9px] font-mono uppercase tracking-widest text-accent mb-1">Focus</div>
-                         <div className="text-[12px] font-bold text-white">Extreme Reliability</div>
+                         <div className="text-[12px] font-bold text-white">Physical Validation Required</div>
                       </div>
                    </div>
                 </motion.div>
@@ -290,7 +276,7 @@ export default function ProjectDetail({ lang }: ProjectDetailProps) {
 
         <div className="max-w-3xl mx-auto text-center">
            <h2 className="text-3xl md:text-5xl font-display font-medium text-white mb-8 tracking-tight">
-             {lang === 'en' ? 'Do you want to see the full project??' : '¿Quieres ver el proyecto completo??'}
+             {lang === 'en' ? 'Explore the complete design documentation' : 'Explora la documentación completa del diseño'}
            </h2>
            <p className="text-white/40 text-sm md:text-base font-light mb-12 max-w-xl mx-auto leading-relaxed">
              {lang === 'en' 

@@ -17,34 +17,15 @@ import {
   Factory,
   ArrowRight, 
   Mail, 
-  Phone, 
   MapPin, 
   Linkedin,
   Github,
-  MessageSquare,
   Check,
   Menu,
   X,
   Download
 } from 'lucide-react';
-import { Language, Translation, OB_EMAIL, OB_PHONE, OB_PHONE_F, OB_WEB3FORMS_KEY, secureAtob } from '../constants';
-
-// Protect contact actions (anti-bot check)
-let pageLoadTime = Date.now();
-
-const handleContactAction = (type: 'whatsapp' | 'tel', obValue: string, message?: string) => {
-  const timeSinceLoad = Date.now() - pageLoadTime;
-  if (timeSinceLoad < 1000) {
-    console.warn('Bot-like activity detected.');
-    return;
-  }
-  const value = secureAtob(obValue);
-  if (type === 'whatsapp') {
-    window.open(`https://wa.me/${value}?text=${encodeURIComponent(message || '')}`, '_blank', 'noopener,noreferrer');
-  } else {
-    window.location.href = `tel:${value}`;
-  }
-};
+import { Language, Translation, OB_EMAIL, secureAtob } from '../constants';
 
 interface SectionProps {
   t: Translation;
@@ -58,12 +39,12 @@ export const Navbar = ({ lang, setLang, t }: { lang: Language, setLang: (l: Lang
   const [isOpen, setIsOpen] = useState(false);
 
   const navLinks = [
-    { href: '#hero', label: lang === 'en' ? 'Start' : 'Inicio' },
-    { href: '#experience', label: lang === 'en' ? 'Experience' : 'Experiencia' },
-    { href: '#projects', label: lang === 'en' ? 'Projects' : 'Proyectos' },
-    { href: '#stack', label: lang === 'en' ? 'Tech Stack' : 'Tecnologías' },
-    { href: '#about', label: lang === 'en' ? 'About' : 'Sobre mí' },
-    { href: '#contact', label: lang === 'en' ? 'Contact' : 'Contacto' },
+    { href: '/#hero', label: lang === 'en' ? 'Start' : 'Inicio' },
+    { href: '/#projects', label: lang === 'en' ? 'Projects' : 'Proyectos' },
+    { href: '/#experience', label: lang === 'en' ? 'Experience' : 'Experiencia' },
+    { href: '/#stack', label: lang === 'en' ? 'Tech Stack' : 'Tecnologías' },
+    { href: '/#about', label: lang === 'en' ? 'About' : 'Sobre mí' },
+    { href: '/#contact', label: lang === 'en' ? 'Contact' : 'Contacto' },
   ];
 
   return (
@@ -98,10 +79,12 @@ export const Navbar = ({ lang, setLang, t }: { lang: Language, setLang: (l: Lang
               {lang === 'en' ? 'ESP' : 'ENG'}
             </button>
             <a 
-              href="#contact"
+              href="https://github.com/MbFredys"
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden sm:inline-flex px-8 py-3.5 bg-accent text-black font-bold uppercase text-xs tracking-widest rounded-full hover:bg-white transition-all min-h-[44px] items-center"
             >
-              {t.common.contactMe}
+              GitHub
             </a>
             
             {/* Mobile Menu Button */}
@@ -138,11 +121,13 @@ export const Navbar = ({ lang, setLang, t }: { lang: Language, setLang: (l: Lang
               ))}
               <div className="pt-10 border-t border-white/10 mt-4">
                 <a 
-                  href="#contact"
+                  href="https://github.com/MbFredys"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setIsOpen(false)}
                   className="inline-flex w-full justify-center px-10 py-5 bg-accent text-black font-black uppercase text-xs tracking-widest rounded-full hover:bg-white transition-all min-h-[44px] items-center shadow-2xl shadow-accent/20"
                 >
-                  {t.common.contactMe}
+                  GitHub
                 </a>
               </div>
             </div>
@@ -186,8 +171,8 @@ export const HeroSection = ({ t, lang }: SectionProps) => {
 
           <p className="text-base sm:text-lg text-white/70 max-w-2xl mb-10 leading-relaxed font-light mx-auto lg:mx-0">
             {lang === 'en' 
-              ? 'Robust and manufacturing-oriented hardware design, from electronic architecture to PCB layout and system validation.' 
-              : 'Diseño hardware robusto y orientado a fabricación, desde la arquitectura electrónica hasta el layout PCB y la validación del sistema.'
+              ? 'Electronic hardware, PCB design, embedded systems, and automation for real-world operating conditions.'
+              : 'Hardware electrónico, diseño de PCB, sistemas embebidos y automatización para condiciones reales de operación.'
             }
           </p>
 
@@ -200,8 +185,8 @@ export const HeroSection = ({ t, lang }: SectionProps) => {
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
             <a 
               href={lang === 'es' 
-                ? "https://github.com/MbFredys/mbfredys.github.io/raw/13e36987624530d45dfdaa064cd8904c8bc484c8/C.V.%20Fredys%20Matos%20Borges.pdf"
-                : "https://github.com/MbFredys/mbfredys.github.io/raw/13e36987624530d45dfdaa064cd8904c8bc484c8/C.V.%20Fredys%20Matos%20Borges%20EN.pdf"
+                ? "/C.V. Fredys Matos Borges.pdf"
+                : "/C.V. Fredys Matos Borges EN.pdf"
               }
               target="_blank"
               rel="noopener noreferrer"
@@ -250,8 +235,8 @@ export const HeroSection = ({ t, lang }: SectionProps) => {
                 <CheckCircle size={16} />
               </div>
               <div className="text-[9px] font-mono uppercase tracking-widest text-left">
-                <p className="text-white font-bold">DFM Ready</p>
-                <p className="text-white/40">Zero Failure Goal</p>
+                <p className="text-white font-bold">Hardware Design</p>
+                <p className="text-white/40">PCB · Embedded · Control</p>
               </div>
             </div>
           </div>
@@ -352,8 +337,8 @@ export const ExperienceSection = ({ t, lang }: SectionProps) => {
           </h2>
           <p className="text-white/40 mt-4 max-w-xl mx-auto text-sm font-light leading-relaxed">
             {lang === 'en' 
-              ? 'Results-oriented hardware development with deep attention to PCB reliability and industrial standards.' 
-              : 'Desarrollo de hardware orientado a resultados con profunda atención a la confiabilidad del pcb y estándares industriales.'
+              ? 'A professional path from field installation and system integration to electronic hardware and PCB design.'
+              : 'Una trayectoria profesional desde la instalación e integración en campo hasta el diseño de hardware electrónico y PCB.'
             }
           </p>
         </div>
@@ -388,8 +373,8 @@ export const ProjectsSection = ({ t, lang }: SectionProps) => {
           </h2>
           <p className="text-white/40 mt-4 max-w-xl mx-auto text-sm font-light">
             {lang === 'en'
-              ? 'Real-world electronic products developed from schematics and layout to automated production testing.'
-              : 'Productos electrónicos reales desarrollados desde esquemáticos y layout hasta pruebas de producción automatizadas.'
+              ? 'Selected engineering projects documented through system architecture, schematic design, PCB layout, and manufacturing files.'
+              : 'Proyectos de ingeniería documentados mediante arquitectura de sistema, diseño esquemático, layout PCB y archivos de fabricación.'
             }
           </p>
         </div>
@@ -431,6 +416,14 @@ export const ProjectsSection = ({ t, lang }: SectionProps) => {
 
                   {/* Structured exactly asrequested by user: Objetivo, Contribución, Tecnologías */}
                   <div className="space-y-4 mb-6">
+                    <div>
+                      <h4 className="text-[9px] font-mono font-bold uppercase tracking-widest text-accent">
+                        {lang === 'en' ? 'STATUS' : 'ESTADO'}
+                      </h4>
+                      <p className="text-xs text-white/70 leading-relaxed mt-1">
+                        {project.status}
+                      </p>
+                    </div>
                     <div>
                       <h4 className="text-[9px] font-mono font-bold uppercase tracking-widest text-accent">
                         {lang === 'en' ? 'OBJECTIVE' : 'OBJETIVO'}
@@ -488,28 +481,28 @@ export const TechStackSection = ({ t, lang }: SectionProps) => {
       icon: <CircuitBoard className="text-accent" size={22} />,
       gradient: "from-accent/10 to-transparent",
       borderColor: "group-hover:border-accent/40",
-      skills: ['Altium Designer', 'KiCad', 'High-Speed Layout', 'Multi-layer PCBs', 'DFM / DFA / DFT']
+      skills: ['KiCad (Primary)', 'Altium Designer', 'Schematic Capture', 'Multi-layer PCB Layout', 'DFM / DFA Documentation']
     },
     {
       title: lang === 'en' ? 'Embedded Systems' : 'Sistemas Embebidos',
       icon: <Cpu className="text-accent" size={22} />,
       gradient: "from-accent/10 to-transparent",
       borderColor: "group-hover:border-accent/40",
-      skills: ['ESP32', 'STM32', 'C/C++ Programming', 'ARM Cortex', 'Firmware Design']
+      skills: ['ESP32', 'STM32', 'PIC Microcontrollers', 'Hardware Interfaces', 'C / C++ Fundamentals']
     },
     {
       title: lang === 'en' ? 'Protocols & Wireless' : 'Protocolos y Wireless',
       icon: <Radio className="text-accent" size={22} />,
       gradient: "from-accent/10 to-transparent",
       borderColor: "group-hover:border-accent/40",
-      skills: ['SPI / I2C / UART', 'CAN Bus / RS-485', 'Wi-Fi & Bluetooth', 'RF Layout', 'USB / Ethernet']
+      skills: ['SPI / I2C / UART', 'CAN Bus / RS-485', 'Wi-Fi / Bluetooth Integration', 'USB-C', 'Ethernet RMII']
     },
     {
-      title: lang === 'en' ? 'Validation & Lab' : 'Validación y Laboratorio',
+      title: lang === 'en' ? 'Analysis & Documentation' : 'Análisis y Documentación',
       icon: <Activity className="text-accent" size={22} />,
       gradient: "from-accent/10 to-transparent",
       borderColor: "group-hover:border-accent/40",
-      skills: ['EMI / EMC Shielding', 'Signal Integrity', 'Power Integrity', 'Lab Instrumentation', 'Pre-compliance FCC/CE']
+      skills: ['LTspice', 'Power-tree & Decoupling Review', 'Grounding & Return Paths', 'Component Selection / BOM', 'Manufacturing Documentation']
     }
   ];
 
@@ -529,8 +522,8 @@ export const TechStackSection = ({ t, lang }: SectionProps) => {
           </h2>
           <p className="text-white/40 mt-4 max-w-xl mx-auto text-sm font-light">
             {lang === 'en'
-              ? 'Proven high-demand keywords and core hard competencies requested by industry recruiters. No arbitrary percentage bars.'
-              : 'Tecnologías y palabras clave de alta demanda solicitadas por reclutadores industriales. Sin barras de porcentaje arbitrarias.'
+              ? 'Tools, platforms, and engineering topics represented across my professional work and documented projects.'
+              : 'Herramientas, plataformas y áreas de ingeniería presentes en mi experiencia profesional y proyectos documentados.'
             }
           </p>
         </div>
@@ -611,8 +604,8 @@ export const AboutSection = ({ t, lang }: SectionProps) => {
 
             <p className="text-sm sm:text-base text-white/70 leading-relaxed font-light tracking-wide">
               {lang === 'en' 
-                ? 'Electrical automation engineer specializing in hardware design and embedded systems, with extensive experience developing electronic products from requirements to manufacturing. My main focus is on creating robust designs, optimized for manufacturability (DFM) and geared towards real product performance.'
-                : 'Ingeniero especializado en diseño de hardware y sistemas embebidos, con experiencia en el desarrollo de productos electrónicos desde la definición de requisitos hasta la fabricación. Mi enfoque principal está en crear diseños robustos, optimizados para manufactura y orientados al rendimiento real del producto.'
+                ? 'Hardware Engineer with a background in automation and control, focused on electronic hardware, PCB design, and embedded systems. My experience combines field installation, commissioning, and troubleshooting with the design and documentation of electronics for real-world operating conditions.'
+                : 'Ingeniero de Hardware con formación en automatización y control, enfocado en hardware electrónico, diseño de PCB y sistemas embebidos. Mi experiencia combina instalación, puesta en marcha y diagnóstico en campo con el diseño y la documentación de electrónica para condiciones reales de operación.'
               }
             </p>
           </div>
@@ -637,7 +630,7 @@ export const ContactSection = ({ t, lang }: SectionProps) => {
   const [errorMessage, setErrorMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
     // Spam honeypot
@@ -657,41 +650,12 @@ export const ContactSection = ({ t, lang }: SectionProps) => {
       return;
     }
 
-    setStatus('loading');
     setErrorMessage('');
-
-    try {
-      const clientFormData = new FormData();
-      clientFormData.append("access_key", secureAtob(OB_WEB3FORMS_KEY));
-      clientFormData.append("name", formData.name);
-      clientFormData.append("email", formData.email);
-      clientFormData.append("message", formData.shortDescription);
-      clientFormData.append("subject", `Nuevo contacto desde Portafolio: ${formData.name}`);
-      clientFormData.append("from_name", 'Premium Portfolio Hub');
-
-      const clientResponse = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Accept": "application/json"
-        },
-        body: clientFormData
-      });
-
-      const clientResult = await clientResponse.json();
-      if (clientResult && clientResult.success) {
-        setStatus('success');
-        setFormData({ name: '', email: '', shortDescription: '', consent: false, hp_field: '' });
-        setTimeout(() => setStatus('idle'), 5000);
-      } else {
-        console.error('Submission Error:', clientResult);
-        setErrorMessage(clientResult.message || (lang === 'en' ? 'Error sending message. Try backup below:' : 'Error al enviar mensaje. Prueba la alternativa de respaldo abajo:'));
-        setStatus('error');
-      }
-    } catch (clientError) {
-      console.error('Submission Catch Error:', clientError);
-      setErrorMessage(lang === 'en' ? 'Submission error. Try emailing directly or via WhatsApp below:' : 'Error al enviar. Prueba las alternativas de contacto directo abajo:');
-      setStatus('error');
-    }
+    const subject = lang === 'en'
+      ? `Portfolio contact from ${formData.name}`
+      : `Contacto desde el portafolio: ${formData.name}`;
+    const body = `${lang === 'en' ? 'Name' : 'Nombre'}: ${formData.name}\nEmail: ${formData.email}\n\n${formData.shortDescription}`;
+    window.location.href = `mailto:${secureAtob(OB_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -703,13 +667,12 @@ export const ContactSection = ({ t, lang }: SectionProps) => {
               {t.contact.badge}
             </div>
             <h2 className="text-4xl md:text-5xl font-display font-medium text-white mb-6 tracking-tight">
-              {lang === 'en' ? "Get In Touch " : "Ponte en Contacto "} {"{"} <br className="hidden sm:inline" />
-              <span className="text-accent italic">Hablemos</span> {"}"}
+              {lang === 'en' ? 'Professional Contact' : 'Contacto Profesional'}
             </h2>
             <p className="text-white/50 text-base mb-10 leading-relaxed font-light">
               {lang === 'en'
-                ? "Let's turn your concept into robust hardware. Select your communication preference or send a message right here."
-                : "Convirtamos tu concepto en hardware robusto. Selecciona tu vía preferida o envía un mensaje aquí mismo."
+                ? 'For professional networking, technical discussion, or collaboration related to hardware and electronics, you can reach me by email or through the platforms below.'
+                : 'Para contacto profesional, conversaciones técnicas o colaboraciones relacionadas con hardware y electrónica, puedes escribirme por correo o mediante las plataformas siguientes.'
               }
             </p>
 
@@ -727,19 +690,6 @@ export const ContactSection = ({ t, lang }: SectionProps) => {
                   <p className="text-xs sm:text-sm font-semibold text-white/90">{secureAtob(OB_EMAIL)}</p>
                 </div>
               </a>
-
-              <button 
-                onClick={() => handleContactAction('whatsapp', OB_PHONE, t.whatsapp.generic)}
-                className="w-full flex items-center gap-4 bg-zinc-900/50 p-4 rounded-xl border border-white/5 hover:border-accent hover:bg-zinc-900/80 transition-all font-mono text-left"
-              >
-                <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center text-accent">
-                  <MessageSquare size={16} />
-                </div>
-                <div>
-                  <p className="text-[8px] uppercase tracking-widest text-white/30">WhatsApp</p>
-                  <p className="text-xs sm:text-sm font-semibold text-white/90">{secureAtob(OB_PHONE_F)}</p>
-                </div>
-              </button>
 
               <div className="grid grid-cols-2 gap-4">
                 <a 
@@ -788,7 +738,7 @@ export const ContactSection = ({ t, lang }: SectionProps) => {
           {/* Short Form frame with Consent checkbox right above CTA Button */}
           <div className="bg-zinc-900/70 p-8 sm:p-10 rounded-3xl border border-white/5 shadow-2xl relative">
             <h3 className="text-lg font-display font-medium text-white mb-6">
-              {lang === 'en' ? 'Send a Quick Message' : 'Envía un Mensaje Rápido'}
+              {lang === 'en' ? 'Send a Message' : 'Envía un Mensaje'}
             </h3>
             
             <form className="space-y-4" onSubmit={handleSubmit}>
@@ -828,7 +778,7 @@ export const ContactSection = ({ t, lang }: SectionProps) => {
                 <textarea 
                   rows={4} 
                   required
-                  placeholder={lang === 'en' ? 'Briefly describe your project or inquiry...' : 'Describe brevemente tu proyecto o consulta...'} 
+                  placeholder={lang === 'en' ? 'Write your message or professional inquiry...' : 'Escribe tu mensaje o consulta profesional...'}
                   value={formData.shortDescription}
                   onChange={(e) => setFormData({ ...formData, shortDescription: e.target.value })}
                   className="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-xs sm:text-sm focus:border-accent outline-none transition-all placeholder:text-white/20 font-mono"
@@ -868,7 +818,7 @@ export const ContactSection = ({ t, lang }: SectionProps) => {
                   ) : status === 'error' ? (
                     <>{lang === 'en' ? 'Error sending' : 'Error al enviar'}</>
                   ) : (
-                    lang === 'en' ? 'Hablemos' : 'Hablemos'
+                    lang === 'en' ? 'Open Email Client' : 'Abrir Cliente de Correo'
                   )}
                 </button>
                 {errorMessage && (
@@ -878,18 +828,6 @@ export const ContactSection = ({ t, lang }: SectionProps) => {
                     </p>
                     {status === 'error' && (
                       <div className="mt-4 flex flex-col gap-2">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const pValue = secureAtob(OB_PHONE);
-                            const msg = `Hola Fredys, soy ${formData.name}. Correo: ${formData.email}. Mensaje: ${formData.shortDescription}`;
-                            window.open(`https://wa.me/${pValue}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-                          }}
-                          className="w-full py-3 bg-zinc-950 hover:bg-zinc-900 text-accent border border-accent/20 rounded-lg text-[9px] font-mono font-black uppercase tracking-widest flex items-center justify-center gap-2"
-                        >
-                          <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                          <span>{lang === 'en' ? 'Send via WhatsApp' : 'Enviar por WhatsApp'}</span>
-                        </button>
                         <a
                           href={`mailto:${secureAtob(OB_EMAIL)}?subject=${encodeURIComponent(`Contacto Portafolio: ${formData.name}`)}&body=${encodeURIComponent(`Nombre: ${formData.name}\nEmail: ${formData.email}\n\nMensaje:\n${formData.shortDescription}`)}`}
                           className="w-full py-3 bg-zinc-950 hover:bg-zinc-900 text-white/80 border border-white/5 rounded-lg text-[10px] font-mono font-black uppercase tracking-widest flex items-center justify-center gap-2 text-center"

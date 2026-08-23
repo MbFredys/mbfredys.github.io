@@ -6,9 +6,6 @@ import { createServer as createViteServer } from "vite";
 // Load environment variables from .env file locally
 dotenv.config();
 
-// Base64 obfuscated secure server-side backup key to prevent plaintext exposure in public repos
-const BACKUP_SECURE_KEY = Buffer.from("MDg2YjEzMjMtZjY5Ny00YjJlLThkNDYtZGUxNWU5ZTY0N2Zh", "base64").toString("utf-8");
-
 async function startServer() {
   const app = express();
   const PORT = 3000;
@@ -19,11 +16,7 @@ async function startServer() {
 
   // API route for Contact Form
   app.post("/api/contact", async (req, res) => {
-    // Priority: 
-    // 1. Dedicated secure server env variable WEB3FORMS_KEY
-    // 2. Client-exposed VITE_WEB3FORMS_KEY (as legacy fallback)
-    // 3. Obfuscated server-side-only backup decoder (safe fallback in case host deployment is rebuilt)
-    const accessKey = process.env.WEB3FORMS_KEY || process.env.VITE_WEB3FORMS_KEY || BACKUP_SECURE_KEY;
+    const accessKey = process.env.WEB3FORMS_KEY;
 
     if (!accessKey) {
       console.error("Missing API Key. Available keys:", Object.keys(process.env).filter(k => k.includes("KEY") || k.includes("WEB3") || k.includes("FORM")));

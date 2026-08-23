@@ -49,8 +49,8 @@ export default function App() {
           <Route path="/" element={
             <main>
               <HeroSection t={t} lang={lang} />
-              <ExperienceSection t={t} lang={lang} />
               <ProjectsSection t={t} lang={lang} />
+              <ExperienceSection t={t} lang={lang} />
               <TechStackSection t={t} lang={lang} />
               <AboutSection t={t} lang={lang} />
               <ContactSection t={t} lang={lang} />

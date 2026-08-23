@@ -2,9 +2,6 @@
 export type Language = 'en' | 'es';
 
 export const OB_EMAIL = 'bWIuZnJlZGR5c0BnbWFpbC5jb20=';
-export const OB_PHONE = 'MzQ3NDIwOTA5OTE=';
-export const OB_PHONE_F = 'KzM0IDc0MiAwOSAwOSA5MQ==';
-export const OB_WEB3FORMS_KEY = 'MDg2YjEzMjMtZjY5Ny00YjJlLThkNDYtZGUxNWU5ZTY0N2Zh';
 
 export const secureAtob = (str: string) => {
   if (typeof window === 'undefined') return '';
@@ -137,6 +134,7 @@ export interface Translation {
         result: string;
         image: string;
         tags: string[];
+        status: string;
         fullCaseStudy?: string;
         story?: {
           overview: string;
@@ -282,15 +280,15 @@ export const translations: Record<Language, Translation> = {
       ],
       experienceList: [
         {
-          title: 'PCB/Hardware Engineer',
+          title: 'Hardware Engineer',
           company: 'InGnia Technology',
           period: '2025-2026',
           location: 'Remote, Havana, Cuba',
           details: [
-            'Led schematic capture and high-density PCB layout for complex embedded control systems with microcontrollers, advanced sensors, and Power Management ICs (PMICs).',
-            'Integrated and optimized RF wireless modules (Wi-Fi, Bluetooth, Zigbee), ensuring robust signal integrity (SI) in mixed-signal (analog-digital) routing.',
-            'Owned the entire hardware lifecycle (conceptual design, rapid prototyping, validation) under strict DFM (Design for Manufacturing) and DFA (Design for Assembly) guidelines.',
-            'Standardized critical engineering documentation, including structured Bills of Materials (BOMs), assembly drawings, and comprehensive hardware validation protocols.'
+            'Gathered technical requirements and translated them into functional specifications and hardware architectures.',
+            'Designed and reviewed schematics and PCB layouts integrating microcontrollers, sensors, power-management circuits, and communication interfaces.',
+            'Selected components and prepared BOMs, manufacturing files, and technical documentation.',
+            'Coordinated technical tasks and participated in design reviews with a small remote team.'
           ]
         },
         {
@@ -299,42 +297,47 @@ export const translations: Record<Language, Translation> = {
           period: '2025',
           location: 'Remote, Barcelona, Spain',
           details: [
-            'Co-designed and developed an ultra-compact, high-density (HDI) wearable system optimized for real-time satellite tracking (GNSS) and telemetry.',
-            'Executed the complete hardware development workflow—from schematic entry to multi-layer PCB layout in Altium Designer under tight mechanical and spatial envelopes.',
-            'Embedded precision environmental sensors, Inertial Measurement Units (IMUs), and optimized Power Delivery Networks (PDN) to maximize battery runtime.',
-            'Conducted controlled impedance RF routing (coplanar waveguide models) for Sub-GHz wireless links and Bluetooth Low Energy (BLE) transceivers.',
-            'Designed for testing (DFT) and debugging interfaces, accelerating early firmware development, testing, and hardware validation.'
+            'Translated high-level product requirements into the electronic design of a compact wearable tracking device.',
+            'Completed schematic capture and multilayer PCB layout in Altium Designer under tight mechanical constraints.',
+            'Integrated an ESP32-S3, u-blox M10 GNSS, IMU, temperature sensing, and Sub-GHz communication.',
+            'Designed the power-management and charging architecture, including hardware-level power control for low-power operation.',
+            'Added programming, debugging, status, tamper, and bracelet-detachment interfaces and documented the design for team review.'
           ]
         },
         {
-          title: 'Automation / Hardware Engineer',
+          title: 'Electronics Hardware & Automation Engineer',
           company: 'Soluciones Electro-Automáticas SEA SRL',
           period: '2022-2025',
           location: 'Hybrid, Havana, Cuba',
           details: [
-            'Co-designed high-reliability electronic hardware for home automation and residential/industrial IoT systems.',
-            'Achievement: Redesigned and optimized PCB layouts, reducing mass manufacturing costs by 15% while maintaining strict electrical performance.',
-            'Implemented industrial design best practices for electromagnetic compatibility (EMC/EMI mitigation) and DFM, boosting field reliability and device lifespan.'
+            'Installed, commissioned, maintained, and improved electronic automation systems, primarily automatic water-pump controllers.',
+            'Diagnosed hardware, firmware, wiring, and installation faults under real operating conditions.',
+            'Contributed to schematic and PCB-layout improvements in coordination with the lead engineer.',
+            'Improved portions of PIC microcontroller firmware and prepared technical proposals and documentation.'
           ]
         },
         {
-          title: 'Project Engineer',
+          title: 'Electronic Security Systems Project Engineer',
           company: 'Almacenes Universales S.A.',
           period: '2019-2022',
           location: 'Hybrid, Havana, Cuba',
           details: [
-            'Managed the engineering and technical development of 50+ medium-to-large electronic security and building automation infrastructure projects.',
-            'Achievement: Overhauled structural system designs and executed strategic component lifecycle selection, accelerating deployment times by 20% and improving system compatibility by 25%.'
+            'Designed CCTV, access-control, intrusion-alarm, and fire-detection systems from site assessment through installation handover.',
+            'Created AutoCAD floor plans, coverage drawings, single-line diagrams, wiring diagrams, and structured-cabling plans.',
+            'Prepared technical specifications, bills of materials, cost estimates, schedules, and final engineering documentation.',
+            'Coordinated directly with installation teams and adapted documentation when site conditions required changes.'
           ]
         },
         {
-          title: 'Robotics & Mechatronics Researcher',
+          title: 'Research Collaborator | Robotics for Smart Warehousing',
           company: 'Technological University of Havana',
           period: '2019-2021',
-          location: 'Remote, Havana, Cuba',
+          location: 'Hybrid, Havana, Cuba',
           details: [
-            'Conducted R&D on custom hardware design and mechatronic rapid prototyping for Automated Guided Vehicles (AGVs) and autonomous mobile logistics robots.',
-            'Analyzed, simulated, and modeled commercial controller architectures to propose electrical and thermal optimizations, achieving up to 35% improvements in hardware efficiency.'
+            'Analyzed warehouse workflows and defined requirements for an autonomous order-fulfillment robot.',
+            'Developed a conceptual architecture covering navigation, product identification, manipulation, and order management.',
+            'Compared applicable mobile-robotics and automated-storage technologies.',
+            'Produced a documented conceptual prototype and engineering proposal under faculty supervision; no physical robot was fabricated.'
           ]
         }
       ]
@@ -499,68 +502,71 @@ export const translations: Record<Language, Translation> = {
           {
             id: 'mini-environmental-sensor',
             title: 'PCB Mini Environmental Sensor',
-            description: 'Compact monitoring system tracking atmospheric parameters, air quality and CO2 with cloud connectivity.',
-            problem: 'Need for high-precision, battery-powered sensing with ultra-low sleep current for agricultural and industrial IoT.',
-            result: 'ESP32-C3 based node with TPS62203 power management and 5uA deep sleep. Integrated USB-C charging and BME280/SGP40 sensors.',
+            description: 'Compact battery-powered board for temperature, humidity, pressure, and VOC-based air-quality sensing.',
+            problem: 'Explore a compact environmental-sensing node with local battery power, USB-C charging, and wireless connectivity.',
+            result: 'Completed the hardware architecture, component selection, schematic, PCB layout, and manufacturing documentation around an ESP32-C3, BME280, and SGP40.',
             image: 'https://raw.githubusercontent.com/MbFredys/PCB-Mini-Environmental-Sensor/33d14922e9a7ea6b7b3b5bc8500e66088f4456ac/Release/3d-pro.png',
             tags: ['IoT', 'ESP32-C3', 'Sensors'],
+            status: 'Design and documentation completed · Not fabricated or physically validated',
             story: {
-              overview: "An autonomous, low-cost mini environmental monitoring station specifically designed for resilient operation. It combines an ESP32-C3-VROOM-02 with BME280 sensors and SPG40 air quality sensing on a compact PCB that runs on battery power and charges via USB-C. It's perfect for monitoring conditions in homes, workplaces, or small farms.",
-              context: "While living in Cuba, I faced unique realities: constant power instability that affected conventional measuring equipment and the extreme difficulty of obtaining imported hardware. I needed a solution that could work autonomously during long blackouts and remain serviceable with limited local resources.",
-              motivation: "My motivation was to create a solution that is Accessible (basic components), Autonomous (battery powered), Locally Sourced (using obtainable parts), and Useful for agriculture and health.",
-              quote: "Born from necessity, designed for resilience.",
+              overview: "A compact environmental-sensing PCB concept built around an ESP32-C3-WROOM-02, a BME280 for temperature, humidity, and pressure, and an SGP40 for VOC-based air-quality measurements. The design includes battery operation and USB-C charging.",
+              context: "The main engineering challenge was to combine sensing, charging, regulation, wireless connectivity, and programming access within a small board while keeping the power architecture and sensor placement clear and maintainable.",
+              motivation: "The project was used to practice low-power architecture, mixed-signal sensor integration, component selection, and compact PCB layout.",
+              quote: "A compact sensing platform designed as a complete hardware exercise.",
               features: [
                 {
-                  title: "Operation Flow",
-                  items: ["Dual Power Supply (Lithium + USB-C)", "TPS62203 regulator (95% efficiency)", "Integrated BME280 & SPG40 sensors"]
+                  title: "Hardware Architecture",
+                  items: ["Battery and USB-C power inputs", "TPS62203 power regulation", "BME280 and SGP40 sensor integration"]
                 },
                 {
-                  title: "Technical Excellence",
-                  items: ["Ultra-low consumption", "15-20 days autonomy with 500mAh", "Sub-GHz connectivity ready"]
+                  title: "Design Deliverables",
+                  items: ["System architecture and schematic", "PCB layout and component selection", "BOM and manufacturing files"]
                 }
               ],
-              conclusion: "This project demonstrates that with creativity and technical knowledge, we can solve real problems even with limited resources. Every component was selected for efficiency and availability."
+              conclusion: "The design documents the intended architecture and implementation decisions. Battery life, sensor performance, EMC behavior, and thermal performance remain to be verified on a physical prototype."
             }
           },
           {
             id: 'energy-monitoring-pcb',
             title: 'Energy Monitoring PCB',
-            description: 'High-accuracy, isolated three-phase energy monitoring system with PoE connectivity for industrial BMS integration.',
-            problem: 'Commercial meters are expensive, closed, and lack modern PoE connectivity for seamless BMS integration.',
-            result: 'A professional 3P4W module using ATM90E32AS and ESP32-S3, providing high-resolution electrical analytics with full isolation.',
+            description: 'Hardware design for three-phase energy measurement with ESP32-S3, Ethernet, and PoE, intended for future BMS integration.',
+            problem: 'Define an open hardware architecture capable of acquiring three-phase electrical measurements and exposing them through a networked embedded platform.',
+            result: 'Completed the hardware architecture, schematic, PCB layout, component selection, and manufacturing documentation using ATM90E32AS, ESP32-S3, LAN8720A, and TPS2378.',
             image: 'https://raw.githubusercontent.com/MbFredys/PCB-3-Phase-Energy-Monitor/7c473650a7b17593c4647db25b2fef2a7ba0667c/Release/3D_HIGH_QUALITY.png',
             tags: ['Industrial', 'PoE', 'Energy'],
+            status: 'Design and documentation completed · Not fabricated, calibrated, or compliance-tested',
             story: {
-              overview: "A high-accuracy, isolated and PoE-powered three-phase energy monitoring system designed for Building Management Systems (BMS). It measures critical electrical parameters in real time and transmits them via Ethernet.",
+              overview: "A three-phase energy-monitoring hardware design based on the ATM90E32AS metering IC and an ESP32-S3. The architecture includes Ethernet and PoE to support future networked monitoring and BMS integration.",
               context: "Most commercial power meters are expensive, closed, and hard to integrate. They often lack native PoE connectivity and open data access, making them difficult to incorporate into modern energy-aware automation systems.",
-              motivation: "To deliver a professional three-phase energy monitoring platform that balances accuracy, safety (IEC compliant isolation), and industrial-grade connectivity using open-source hardware principles.",
-              quote: "Professional analytics for energy-aware automation.",
+              motivation: "To explore metering front ends, isolation boundaries, Ethernet RMII, PoE power delivery, and the documentation required for a complex mixed-signal PCB.",
+              quote: "A documented hardware architecture for connected three-phase metering.",
               features: [
                 {
-                  title: "Professional Metering",
-                  items: ["ATM90E32AS engine for 3P4W measurement", "RMS voltage, current, and power factor analysis", "Full isolation between mains and logic domains"]
+                  title: "Metering Architecture",
+                  items: ["ATM90E32AS for 3P4W measurement", "Voltage and current sensing front ends", "Defined isolation boundaries between measurement and digital domains"]
                 },
                 {
                   title: "Industrial Connectivity",
-                  items: ["Native PoE 802.3af (TPS2378)", "LAN8720A Ethernet link with EMI protection", "ESP32-S3-MINI-1 with OTA support"]
+                  items: ["TPS2378 PoE interface", "LAN8720A Ethernet PHY", "ESP32-S3-MINI-1 host controller"]
                 }
               ],
-              conclusion: "The result is a robust, BMS-ready tool providing high-resolution electrical analytics for industrial and commercial environments, built for reliability and long-term deployment."
+              conclusion: "The result is a complete design package for a future prototype. Measurement accuracy, calibration, safety distances, isolation performance, Ethernet operation, and regulatory compliance still require physical verification."
             }
           },
           {
             id: 'universal-modular-hub',
             title: 'Universal Smart-Home Modular Hub',
-            description: 'Compact, scalable, multi-protocol communication platform with plug-in radio modules for Zigbee/Thread and Matter.',
+            description: 'Modular embedded-hardware architecture with interchangeable radio modules for Zigbee/Thread and proprietary RF experimentation.',
             problem: 'Traditional hubs are locked to one brand, difficult to expand, and depend on cloud services with closed hardware.',
-            result: 'A modular system built on ESP32-S3 with automatic module detection via I2C EEPROM and multi-protocol support.',
+            result: 'Completed the main-board and module architecture, schematics, PCB layouts, connector definition, module identification strategy, and manufacturing documentation.',
             image: 'https://raw.githubusercontent.com/MbFredys/PCB-Modular-Multi-Protocol-Hub/781fff015d91ebc9022690dee40ad0e1659068a4/Release/HUB-3D.png',
-            tags: ['Smart Home', 'Modular', 'Matter'],
+            tags: ['Smart Home', 'Modular', 'Zigbee/Thread'],
+            status: 'Design and documentation completed · Not fabricated or firmware-validated',
             story: {
-              overview: "A compact and scalable modular communication platform designed for modern smart homes. Built around a powerful ESP32-S3 with support for Zigbee, Thread, Matter and Proprietary RF via swappable modules.",
+              overview: "A modular embedded-hardware concept based on an ESP32-S3 host board and interchangeable radio modules. The documented modules explore EFR32MG24-based Zigbee/Thread connectivity and proprietary RF expansion.",
               context: "Smart home ecosystems are often fragmented. Most hubs are proprietary, cloud-dependent, and lack hardware repairability or extensibility. We needed a device that could evolve with the industry.",
-              motivation: "To create an open, future-proof platform where users can swap radio modules without replacing the entire infrastructure, ensuring long-term utility.",
-              quote: "Future-proof connectivity through modular hardware design.",
+              motivation: "To study how modularity can isolate radio-specific decisions, simplify platform variants, and keep the main control board reusable.",
+              quote: "Modularity used as an engineering strategy, not a marketing feature.",
               features: [
                 {
                   title: "Core Architecture",
@@ -568,10 +574,10 @@ export const translations: Record<Language, Translation> = {
                 },
                 {
                   title: "Modular Innovation",
-                  items: ["EFR32MG24 module for Zigbee/Thread/Matter", "Automatic module identification via EEPROM", "Clean RF design with isolated power rails"]
+                  items: ["EFR32MG24 module for Zigbee/Thread", "Module identification via I2C EEPROM", "Defined power, communication, and programming interfaces"]
                 }
               ],
-              conclusion: "This architecture ensures longevity and expert-level RF performance, providing a truly professional-grade hub for advanced local automation."
+              conclusion: "The project documents the modular architecture and PCB implementation. RF performance, protocol operation, module interoperability, and firmware behavior remain to be validated with fabricated hardware."
             }
           },
         ],
@@ -616,7 +622,7 @@ export const translations: Record<Language, Translation> = {
       navTitle: 'Navigation',
       contactTitle: 'Contact',
       addressTitle: 'Address',
-      desc: 'Engineering practical products for the real world. No academic theory, just results.',
+      desc: 'Hardware, PCB design, embedded systems, and automation documented through practical engineering work.',
     },
     whatsapp: {
       generic: "Hi Fredys, I saw your portfolio and would like to contact you for a job proposal.",
@@ -712,15 +718,15 @@ export const translations: Record<Language, Translation> = {
       ],
       experienceList: [
         {
-          title: 'Ingeniero de PCB/Hardware',
+          title: 'Ingeniero de Hardware',
           company: 'InGnia Technology',
           period: '2025-2026',
           location: 'Remoto, La Habana, Cuba',
           details: [
-            'Liderazgo en Schematic Capture y PCB Layout de alta densidad para sistemas embebidos de control complejos utilizando microcontroladores, sensores avanzados y circuitos integrados de gestión de potencia (PMIC).',
-            'Integración exitosa de módulos de comunicación inalámbrica de RF (Wi-Fi, Bluetooth, Zigbee), optimizando el ruteado de señales mixtas bajo exigencias de integridad de señal.',
-            'Participación activa en el ciclo de vida completo de hardware, desde la conceptualización técnica y co-diseño hasta el prototipado rápido y revisiones estrictas de DFM y DFA.',
-            'Creación y gestión de documentación técnica crítica de ingeniería: Listas de Materiales (BOM) estructuradas, planos detallados de ensamblaje y protocolos de validación.'
+            'Recopilé requisitos técnicos y los transformé en especificaciones funcionales y arquitecturas de hardware.',
+            'Diseñé y revisé esquemáticos y layouts PCB con microcontroladores, sensores, circuitos de alimentación e interfaces de comunicación.',
+            'Seleccioné componentes y preparé BOM, archivos de fabricación y documentación técnica.',
+            'Coordiné tareas técnicas y participé en revisiones de diseño con un pequeño equipo remoto.'
           ]
         },
         {
@@ -729,42 +735,47 @@ export const translations: Record<Language, Translation> = {
           period: '2025',
           location: 'Remoto, Barcelona, España',
           details: [
-            'Diseño y desarrollo de un sistema wearable ultra-compacto y de alta densidad de componentes (HDI) enfocado a la monitorización y tracking satelital (GNSS) en tiempo real.',
-            'Ejecución completa del esquema electrónico y layout de PCB multicapa compleja en Altium Designer bajo restricciones estrictas de espacio mecánico.',
-            'Implementación de sensores de precisión, arquitecturas IMU (giroscopio/acelerómetro) y optimización de redes de distribución de potencia (PDN) para maximizar la eficiencia energética de la batería.',
-            'Ruteado de RF de alta frecuencia con control y adaptación de impedancias para señales de radio Sub-GHz y Bluetooth Low Energy (BLE).',
-            'Diseño orientado a pruebas (DFT) para depuración ágil de hardware, programación de firmware y validación de sistemas.'
+            'Transformé requisitos de producto en el diseño electrónico de un dispositivo wearable compacto de seguimiento.',
+            'Completé el esquemático y el layout PCB multicapa en Altium Designer bajo restricciones mecánicas exigentes.',
+            'Integré ESP32-S3, GNSS u-blox M10, IMU, sensor de temperatura y comunicación Sub-GHz.',
+            'Diseñé la arquitectura de alimentación y carga, incluyendo control de energía por hardware para bajo consumo.',
+            'Añadí interfaces de programación, depuración, estado, manipulación y detección de apertura de la pulsera, documentando el diseño para su revisión.'
           ]
         },
         {
-          title: 'Ingeniero de Automatización / Hardware',
+          title: 'Ingeniero de Hardware Electrónico y Automatización',
           company: 'Soluciones Electro-Automáticas SEA SRL',
           period: '2022-2025',
           location: 'Híbrido, La Habana, Cuba',
           details: [
-            'Co-diseño de hardware electrónico y PCBs de alta confiabilidad orientados a sistemas IoT de automatización residencial y domótica avanzada.',
-            'Logro: Optimización estratégica de layouts de placas que redujo los costes directos de fabricación industrial en un 15% sin comprometer el rendimiento ni la integridad eléctrica.',
-            'Aplicación de buenas prácticas de diseño para compatibilidad electromagnética (EMC/EMI shielding) y análisis DFM, incrementando notablemente la fiabilidad del producto final en entornos reales.'
+            'Instalé, puse en marcha, mantuve y mejoré sistemas electrónicos de automatización, principalmente controladores automáticos para bombas de agua.',
+            'Diagnostiqué fallos de hardware, firmware, cableado e instalación en condiciones reales de operación.',
+            'Participé en mejoras de esquemáticos y layouts PCB en coordinación con el ingeniero responsable.',
+            'Optimicé partes del firmware para microcontroladores PIC y preparé propuestas y documentación técnica.'
           ]
         },
         {
-          title: 'Ingeniero de Proyectos',
+          title: 'Ingeniero de Proyectos de Sistemas de Seguridad Electrónica',
           company: 'Almacenes Universales S.A.',
           period: '2019-2022',
           location: 'Híbrido, La Habana, Cuba',
           details: [
-            'Desarrollo técnico e ingeniería de más de 50 proyectos de infraestructura de seguridad electrónica y automatización edilicia.',
-            'Logro: Rediseño técnico-estructural y selección crítica de componentes que redujo los tiempos de instalación en un 20% y optimizó la compatibilidad de sistemas integrados en un 25%.'
+            'Diseñé sistemas de CCTV, control de acceso, alarma contra intrusión y detección de incendios desde el levantamiento hasta la transferencia a instalación.',
+            'Elaboré en AutoCAD planos de planta, cobertura, esquemas monolineales, diagramas de conexión y cableado estructurado.',
+            'Preparé especificaciones, listas de materiales, presupuestos, cronogramas y documentación final de ingeniería.',
+            'Coordiné directamente con los equipos de instalación y adapté la documentación cuando las condiciones reales requerían cambios.'
           ]
         },
         {
-          title: 'Investigador - Robótica y Mecatrónica',
+          title: 'Colaborador de Investigación | Robótica para Almacenes',
           company: 'Universidad Tecnológica de La Habana',
           period: '2019-2021',
-          location: 'Remoto, La Habana, Cuba',
+          location: 'Híbrido, La Habana, Cuba',
           details: [
-            'I+D enfocado en el desarrollo de prototipos electrónicos y mecatrónicos (prototipado rápido) para vehículos autónomos (AGV/Robots móviles) destinados a la logística automatizada.',
-            'Análisis, modelado y simulación de arquitecturas comerciales de control que permitieron proponer mejoras de eficiencia de hardware de hasta el 35%.'
+            'Analicé flujos de almacén y definí requisitos para un robot autónomo de preparación de pedidos.',
+            'Desarrollé una arquitectura conceptual que incluía navegación, identificación de productos, manipulación y gestión de pedidos.',
+            'Comparé tecnologías aplicables de robótica móvil y almacenamiento automatizado.',
+            'Produje un prototipo conceptual documentado y una propuesta de ingeniería bajo supervisión académica; no se fabricó un robot físico.'
           ]
         }
       ]
@@ -929,68 +940,71 @@ export const translations: Record<Language, Translation> = {
           {
             id: 'mini-environmental-sensor',
             title: 'PCB Mini Sensor Ambiental',
-            description: 'Sistema compacto de monitoreo atmosférico, calidad de aire y CO2 con conectividad en la nube.',
-            problem: 'Necesidad de detección de alta precisión alimentada por batería con consumo ultra bajo para IoT agrícola e industrial.',
-            result: 'Nodo basado en ESP32-C3 con gestión de energía TPS62203 y sueño profundo de 5uA. Carga USB-C integrada y sensores BME280/SGP40.',
+            description: 'Placa compacta alimentada por batería para medir temperatura, humedad, presión y calidad del aire basada en VOC.',
+            problem: 'Explorar un nodo ambiental compacto con batería local, carga USB-C y conectividad inalámbrica.',
+            result: 'Completé la arquitectura, selección de componentes, esquemático, layout PCB y documentación de fabricación alrededor de ESP32-C3, BME280 y SGP40.',
             image: 'https://raw.githubusercontent.com/MbFredys/PCB-Mini-Environmental-Sensor/33d14922e9a7ea6b7b3b5bc8500e66088f4456ac/Release/3d-pro.png',
             tags: ['IoT', 'ESP32-C3', 'Sensores'],
+            status: 'Diseño y documentación completados · No fabricado ni validado físicamente',
             story: {
-              overview: "Una estación de monitoreo ambiental autónoma y de bajo costo, diseñada específicamente para un funcionamiento resiliente. Combina un ESP32-C3-VROOM-02 con sensores BME280 y detección de calidad de aire SGP40 en una PCB compacta que funciona con batería y se carga por USB-C. Es perfecta para monitorear condiciones en hogares, lugares de trabajo o pequeñas granjas.",
-              context: "Mientras vivía en Cuba, enfrenté realidades únicas: inestabilidad eléctrica constante que afectaba a los equipos de medición convencionales y la extrema dificultad para obtener hardware importado. Necesitaba una solución que funcionara de forma autónoma durante los apagones y fuera resiliente ante la escasez de recursos.",
-              motivation: "Mi motivación fue crear una solución que fuera Accesible (componentes básicos), Autónoma (alimentada por batería), de Origen Local (usando partes obtenibles) y Útil para la agricultura y la salud.",
-              quote: "Nacido de la necesidad, diseñado para la resiliencia.",
+              overview: "Concepto de PCB para sensado ambiental basado en ESP32-C3-WROOM-02, BME280 para temperatura, humedad y presión, y SGP40 para medición de calidad del aire basada en VOC. El diseño incluye funcionamiento con batería y carga USB-C.",
+              context: "El principal reto de ingeniería fue integrar sensado, carga, regulación, conectividad inalámbrica y acceso de programación en una placa compacta, manteniendo clara y mantenible la arquitectura de alimentación y la ubicación de los sensores.",
+              motivation: "El proyecto se utilizó para practicar arquitectura de bajo consumo, integración de sensores de señal mixta, selección de componentes y layout PCB compacto.",
+              quote: "Una plataforma compacta de sensado desarrollada como ejercicio completo de hardware.",
               features: [
                 {
-                  title: "Flujo de Operación",
-                  items: ["Fuente de alimentación dual (Litio + USB-C)", "Regulador TPS62203 (95% de eficiencia)", "Sensores BME280 y SPG40 integrados"]
+                  title: "Arquitectura de Hardware",
+                  items: ["Entradas de alimentación por batería y USB-C", "Regulación mediante TPS62203", "Integración de sensores BME280 y SGP40"]
                 },
                 {
-                  title: "Excelencia Técnica",
-                  items: ["Consumo ultra bajo", "Autonomía de 15-20 días con 500mAh", "Listo para conectividad Sub-GHz"]
+                  title: "Entregables de Diseño",
+                  items: ["Arquitectura y esquemático", "Layout PCB y selección de componentes", "BOM y archivos de fabricación"]
                 }
               ],
-              conclusion: "Este proyecto demuestra que con creatividad y conocimiento técnico, podemos resolver problemas reales incluso con recursos limitados. Cada componente fue seleccionado por su eficiencia y disponibilidad."
+              conclusion: "El diseño documenta la arquitectura prevista y sus decisiones de implementación. La autonomía, el desempeño de los sensores, el comportamiento EMC y el rendimiento térmico todavía deben verificarse mediante un prototipo físico."
             }
           },
           {
             id: 'energy-monitoring-pcb',
             title: 'PCB de Monitoreo de Energía',
-            description: 'Sistema de monitoreo de energía trifásico aislado y de alta precisión con conectividad PoE para integración industrial.',
-            problem: 'Los medidores comerciales son caros, cerrados y carecen de conectividad PoE moderna para una integración perfecta.',
-            result: 'Un módulo profesional 3P4W que utiliza ATM90E32AS y ESP32-S3, proporcionando analíticas eléctricas de alta resolución.',
+            description: 'Diseño de hardware para medición trifásica con ESP32-S3, Ethernet y PoE, orientado a una futura integración BMS.',
+            problem: 'Definir una arquitectura abierta capaz de adquirir mediciones eléctricas trifásicas y exponerlas mediante una plataforma embebida conectada.',
+            result: 'Completé la arquitectura, esquemático, layout PCB, selección de componentes y documentación de fabricación usando ATM90E32AS, ESP32-S3, LAN8720A y TPS2378.',
             image: 'https://raw.githubusercontent.com/MbFredys/PCB-3-Phase-Energy-Monitor/7c473650a7b17593c4647db25b2fef2a7ba0667c/Release/3D_HIGH_QUALITY.png',
             tags: ['Industrial', 'PoE', 'Energía'],
+            status: 'Diseño y documentación completados · No fabricado, calibrado ni ensayado normativamente',
             story: {
-              overview: "Un sistema de monitoreo de energía trifásico de alta precisión, aislado y alimentado por PoE, diseñado para sistemas de gestión de edificios (BMS). Mide parámetros eléctricos críticos en tiempo real y los transmite vía Ethernet.",
+              overview: "Diseño de hardware para monitoreo energético trifásico basado en ATM90E32AS y ESP32-S3. La arquitectura incorpora Ethernet y PoE para una futura monitorización en red e integración con BMS.",
               context: "La mayoría de los medidores de potencia comerciales son cerrados y difíciles de integrar. A menudo carecen de conectividad PoE nativa y acceso abierto a datos, lo que dificulta su incorporación en sistemas de automatización modernos.",
-              motivation: "Entregar una plataforma de monitoreo de energía trifásica profesional que equilibre precisión, seguridad (aislamiento conforme a IEC) y conectividad de grado industrial.",
-              quote: "Analíticas profesionales para la automatización consciente de la energía.",
+              motivation: "Explorar front ends de medición, límites de aislamiento, Ethernet RMII, alimentación PoE y la documentación necesaria para una PCB compleja de señal mixta.",
+              quote: "Una arquitectura de hardware documentada para medición trifásica conectada.",
               features: [
                 {
-                  title: "Medición Profesional",
-                  items: ["Motor ATM90E32AS para medición 3P4W", "Análisis de voltaje RMS, corriente y factor de potencia", "Aislamiento total entre red y lógica"]
+                  title: "Arquitectura de Medición",
+                  items: ["ATM90E32AS para medición 3P4W", "Front ends de sensado de tensión y corriente", "Límites de aislamiento definidos entre medición y dominios digitales"]
                 },
                 {
                   title: "Conectividad Industrial",
-                  items: ["PoE 802.3af nativo (TPS2378)", "Enlace Ethernet LAN8720A con protección EMI", "ESP32-S3-MINI-1 con soporte OTA"]
+                  items: ["Interfaz PoE con TPS2378", "PHY Ethernet LAN8720A", "Controlador ESP32-S3-MINI-1"]
                 }
               ],
-              conclusion: "El resultado es una herramienta robusta, lista para BMS, que proporciona analíticas eléctricas de alta resolución para entornos industriales y comerciales, construida para la fiabilidad a largo plazo."
+              conclusion: "El resultado es un paquete de diseño completo para un futuro prototipo. La precisión, calibración, distancias de seguridad, aislamiento, operación Ethernet y cumplimiento normativo todavía requieren validación física."
             }
           },
           {
             id: 'universal-modular-hub',
             title: 'Hub Modular Universal de Hogar Inteligente',
-            description: 'Plataforma de comunicación multiprotocolo compacta y escalable con módulos de radio intercambiables para Zigbee/Thread y Matter.',
+            description: 'Arquitectura de hardware embebido modular con módulos de radio intercambiables para experimentar con Zigbee/Thread y RF propietaria.',
             problem: 'Los hubs tradicionales están bloqueados a una marca, son difíciles de expandir y dependen de la nube.',
-            result: 'Un sistema modular basado en ESP32-S3 con detección automática de módulos vía I2C EEPROM y soporte multiprotocolo.',
+            result: 'Completé la arquitectura de la placa principal y los módulos, esquemáticos, layouts PCB, definición de conectores, estrategia de identificación y documentación de fabricación.',
             image: 'https://raw.githubusercontent.com/MbFredys/PCB-Modular-Multi-Protocol-Hub/781fff015d91ebc9022690dee40ad0e1659068a4/Release/HUB-3D.png',
-            tags: ['Smart Home', 'Modular', 'Matter'],
+            tags: ['Smart Home', 'Modular', 'Zigbee/Thread'],
+            status: 'Diseño y documentación completados · No fabricado ni validado mediante firmware',
             story: {
-              overview: "Una plataforma de comunicación modular compacta y escalable diseñada para hogares inteligentes modernos. Basada en un potente ESP32-S3 con soporte para Zigbee, Thread, Matter y RF Propietario.",
+              overview: "Concepto de hardware embebido modular basado en una placa host con ESP32-S3 y módulos de radio intercambiables. Los módulos documentados exploran conectividad Zigbee/Thread con EFR32MG24 y expansión RF propietaria.",
               context: "Los ecosistemas de hogar inteligente suelen estar fragmentados. La mayoría de los hubs son propietarios, dependen de la nube y carecen de extensibilidad de hardware.",
-              motivation: "Crear una plataforma abierta y preparada para el futuro donde los usuarios puedan intercambiar módulos de radio sin reemplazar toda la infraestructura.",
-              quote: "Conectividad preparada para el futuro mediante diseño de hardware modular.",
+              motivation: "Estudiar cómo la modularidad puede aislar decisiones específicas de radio, simplificar variantes y mantener reutilizable la placa principal.",
+              quote: "La modularidad utilizada como estrategia de ingeniería, no como reclamo comercial.",
               features: [
                 {
                   title: "Arquitectura Central",
@@ -998,10 +1012,10 @@ export const translations: Record<Language, Translation> = {
                 },
                 {
                   title: "Innovación Modular",
-                  items: ["Módulo EFR32MG24 para Zigbee/Thread/Matter", "Identificación de módulo automática vía EEPROM", "Diseño RF limpio con rieles de potencia aislados"]
+                  items: ["Módulo EFR32MG24 para Zigbee/Thread", "Identificación de módulos mediante EEPROM I2C", "Interfaces definidas de alimentación, comunicación y programación"]
                 }
               ],
-              conclusion: "Esta arquitectura modular garantiza la longevidad y un rendimiento de RF de nivel experto, proporcionando un hub verdaderamente profesional para automatización avanzada."
+              conclusion: "El proyecto documenta la arquitectura modular y su implementación PCB. El rendimiento RF, los protocolos, la interoperabilidad entre módulos y el firmware todavía deben validarse con hardware fabricado."
             }
           },
         ],
@@ -1046,7 +1060,7 @@ export const translations: Record<Language, Translation> = {
       navTitle: 'Navegación',
       contactTitle: 'Contacto',
       addressTitle: 'Dirección',
-      desc: 'Ingeniería de productos prácticos para el mundo real. Sin teoría académica, solo resultados.',
+      desc: 'Hardware, diseño de PCB, sistemas embebidos y automatización documentados mediante experiencia práctica de ingeniería.',
     },
     whatsapp: {
       generic: "Hola Fredys, vi tu portfolio y me gustaría contactar contigo para una propuesta de trabajo.",
