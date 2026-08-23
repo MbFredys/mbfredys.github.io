@@ -232,7 +232,7 @@ export const translations: Record<Language, Translation> = {
     },
     about: {
       badge: 'About Me',
-      title: 'Expert PCB Designer Based in',
+      title: 'Hardware Engineer Focused on',
       titleAccent: 'Reliability',
       description: 'Automation & Control Engineer specialized in PCB design and embedded systems. I focus on practical hardware that works in the real world, avoiding the common pitfalls of academic-only designs.',
       specialization: 'Specialization',
@@ -266,7 +266,7 @@ export const translations: Record<Language, Translation> = {
       roles: [
         { role: 'PCB Audit Expert', label: 'Senior Specialist', desc: 'Comprehensive review of your design to identify and mitigate risks before production.' },
         { role: 'Hardware Architect', label: 'Embedded Focus', desc: 'Design of robust and scalable hardware architectures tailored to your specific requirements.' },
-        { role: 'Manufacturing Consult', label: 'Zero Failure goal', desc: 'Optimization for large-scale manufacturing, ensuring yield and long-term reliability.' },
+        { role: 'Manufacturing Documentation', label: 'Design Handoff', desc: 'Preparation of BOMs, fabrication files, assembly information, and documented design decisions.' },
       ],
       eduDesc: 'Hardware and PCB Design Engineer with extensive experience combining electronic design, embedded systems and validation in real operating environments.',
       expDesc: 'Specialized in PCB design for low consumption systems, automation and electronics. Proven track record in industrial IoT and high-reliability systems.',
@@ -614,7 +614,7 @@ export const translations: Record<Language, Translation> = {
       title: 'How It Works',
       steps: [
         { title: 'Project Submission', desc: 'Securely upload your schematics and layout files (Altium, KiCad, or Gerbers).' },
-        { title: 'Deep Analysis', desc: 'I perform a 48-point check covering SI, PI, DFM, and electrical logic errors.' },
+        { title: 'Structured Analysis', desc: 'The review covers electrical logic, power distribution, grounding, interfaces, and manufacturability.' },
         { title: 'Actionable Report', desc: 'You receive a detailed PDF with detected faults and the exact steps to fix them.' },
       ],
     },
@@ -670,7 +670,7 @@ export const translations: Record<Language, Translation> = {
     },
     about: {
       badge: 'Sobre mí',
-      title: 'Diseñador de PCB Experto Basado en la',
+      title: 'Ingeniero de Hardware Enfocado en la',
       titleAccent: 'Fiabilidad',
       description: 'Ingeniero de Automatización y Control especializado en diseño de PCB y sistemas embebidos. Me enfoco en hardware práctico que funciona en el mundo real, evitando los errores comunes de los diseños puramente académicos.',
       specialization: 'Especialización',
@@ -704,7 +704,7 @@ export const translations: Record<Language, Translation> = {
       roles: [
         { role: 'Auditor de PCB', label: 'Especialista Senior', desc: 'Revisión exhaustiva de su diseño para identificar y mitigar riesgos antes de la producción.' },
         { role: 'Arquitecto de Hardware', label: 'Foco en Embebidos', desc: 'Diseño de arquitecturas de hardware robustas y escalables adaptadas a sus requisitos específicos.' },
-        { role: 'Consultor de Fabricación', label: 'Meta de Cero Fallos', desc: 'Optimización para la fabricación a gran escala, asegurando el rendimiento y la fiabilidad a largo plazo.' },
+        { role: 'Documentación de Fabricación', label: 'Transferencia del Diseño', desc: 'Preparación de BOM, archivos de fabricación, información de ensamblaje y decisiones de diseño documentadas.' },
       ],
       eduDesc: 'Ingeniero de Hardware y Diseño de PCB con amplia experiencia combinando diseño electrónico, sistemas embebidos y validación en entornos reales de operación.',
       expDesc: 'Especializado en diseño de PCB para sistemas de bajo consumo, automatización y electrónica. Amplia trayectoria en IoT industrial y sistemas de alta fiabilidad.',
@@ -1052,7 +1052,7 @@ export const translations: Record<Language, Translation> = {
       title: 'Cómo Funciona',
       steps: [
         { title: 'Envío del Proyecto', desc: 'Envía tus esquemáticos y archivos de layout de forma segura (Altium, KiCad o Gerbers).' },
-        { title: 'Análisis Profundo', desc: 'Realizo una revisión de 48 puntos que cubre SI, PI, DFM y errores lógicos eléctricos.' },
+        { title: 'Análisis Estructurado', desc: 'La revisión cubre lógica eléctrica, distribución de potencia, tierras, interfaces y fabricabilidad.' },
         { title: 'Informe de Acción', desc: 'Recibes un PDF detallado con los fallos detectados y los pasos exactos para corregirlos.' },
       ],
     },
