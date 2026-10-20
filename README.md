@@ -1,20 +1,20 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Portfolio 2.4 — Fredys Matos Borges
 
-# Run and deploy your AI Studio app
+Versión basada en Portfolio 2.3 con mejoras para compartir la web.
 
-This contains everything you need to run your app locally.
+## Novedades
 
-View your app in AI Studio: https://ai.studio/apps/1479ef9d-99bc-402c-b114-d0a39ad52cc8
+- Favicon con fotografía real recuperada de la captura facilitada por el propietario.
+- Vista previa Open Graph 1200 × 630 para el inicio y cada proyecto.
+- Imágenes disponibles localmente en `assets/`.
+- Metadatos OG, Twitter/X, canonical, sitemap y robots.txt en las 8 páginas.
 
-## Run Locally
+## Cómo probar
 
-**Prerequisites:**  Node.js
+Abrir terminal en la carpeta extraída y ejecutar `npx --yes serve .`, abrir la URL local indicada.
 
+Las tarjetas de WhatsApp, LinkedIn y X **solo podrán verificarse tras publicar** en el dominio definitivo. Los metadatos apuntan a `https://mbfredys.github.io/`, aunque todavía no se haya subido la versión 2.4.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Importante antes de publicar
+
+Las imágenes de redes y favicon se han preparado a partir de capturas de pantalla de la web aportadas por el usuario, porque no fue posible descargar sus originales de GitHub. Se recomienda sustituir los recortes por la foto y renders originales a máxima resolución antes de una publicación definitiva y verificar los enlaces externos.
