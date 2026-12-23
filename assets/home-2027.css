@@ -1,0 +1,43 @@
+/* Homepage editorial redesign. Detail pages retain the existing design. */
+.home-v2027{--max:1160px;--text:#eaf1f8;--muted:#b4c4d6;--accent:#9ebcdb;--stroke:#30465d;--panel:#132438}
+.home-v2027 .nav{gap:18px;min-height:72px}
+.home-v2027 .navlinks{gap:19px}
+.home-v2027 .navlinks a{white-space:nowrap;font-size:12px}
+.home-v2027 .lang,.home-v2027 .smalllink{white-space:nowrap}
+.home-v2027 .hero{padding:96px 0 90px;background:radial-gradient(ellipse at 80% 47%,#223b55 0%,#101e2d 40%,#0c1420 75%)}
+.home-v2027 .hero:after{display:none}
+.home-v2027 .herogrid{grid-template-columns:1.35fr .85fr;gap:65px}
+.home-v2027 .hero h1{font-size:clamp(48px,5.4vw,82px);letter-spacing:-.055em;line-height:1.02;margin:18px 0 25px}
+.home-v2027 .hero h1 span{display:block;color:var(--accent);font-size:.77em;line-height:1.1;margin-top:8px;letter-spacing:-.045em}
+.home-v2027 .hero .eyebrow{letter-spacing:.13em;margin:0;color:#bdd2e7}
+.home-v2027 .hero-desc{font-size:17px;line-height:1.7;max-width:570px;margin:0 0 28px}
+.home-v2027 .current-role{font-size:12px;color:#c1d0e0;margin:24px 0 0;line-height:1.6}
+.home-v2027 .portrait{width:100%;max-width:430px;margin:0;justify-self:end;aspect-ratio:1;border:1px solid #6f8eab;border-radius:20px;padding:8px;background:#1a2e43;box-shadow:0 25px 65px #0005}
+.home-v2027 .portrait:before{display:none}
+.home-v2027 .portrait img{border-radius:13px;object-fit:cover;filter:none}
+.home-v2027 .section{padding:72px 0;border-bottom:1px solid #24384a}
+.home-v2027 .section.alt{background:#101d2c}
+.home-v2027 .section h2{font-size:clamp(32px,3.8vw,48px);margin:0 0 15px}
+.home-v2027 .section-header{margin-bottom:28px}
+.home-v2027 .aboutgrid{grid-template-columns:1.25fr .75fr;gap:64px}
+.home-v2027 .aboutside{padding:18px 26px;background:#132438;border-radius:12px}
+.home-v2027 .section-intro{margin:0 0 18px;font-size:16px;line-height:1.65}
+.home-v2027 .timeline{max-width:none;gap:10px}
+.home-v2027 .job{background:#142538}
+.home-v2027 .job[open]{border-color:#6484a4}
+.home-v2027 .job .job-heading h3{line-height:1.25}
+.home-v2027 .skillgrid{gap:14px}
+.home-v2027 .skill{border-top:3px solid #7899be;padding:24px;border-radius:8px}
+.home-v2027 .steps{gap:14px}
+.home-v2027 .step{border-top:2px solid #7899be;padding:22px;border-radius:8px}
+.home-v2027 .step h3{margin:0 0 9px}
+.home-v2027 .project-card{background:#142438;border-radius:10px}
+.home-v2027 .project-card h3{font-size:20px}
+.home-v2027 .project-content{padding:19px}
+.home-v2027 .contactbox{padding:38px;border-radius:12px;align-items:center}
+.home-v2027 .contactbox h2{margin-top:0}
+.home-v2027 .contactbox>.btn{flex-shrink:0}
+@media(min-width:1001px) and (max-width:1150px){.home-v2027 .navlinks{gap:12px}.home-v2027 .nav{gap:12px}.home-v2027 .brand{font-size:16px}}
+@media(max-width:1000px){.home-v2027 .nav{min-height:68px}.home-v2027 .mobiletoggle{display:block}.home-v2027 .smalllink{display:none}.home-v2027 .navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:24px;background:#111e30;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--stroke);gap:17px}.home-v2027 .navlinks.open{display:flex}.home-v2027 .herogrid{gap:35px}.home-v2027 .hero{padding:68px 0}.home-v2027 .aboutgrid{gap:36px}}
+@media(max-width:760px){.home-v2027 .hero{padding:42px 0 48px}.home-v2027 .herogrid,.home-v2027 .aboutgrid{grid-template-columns:1fr;gap:28px}.home-v2027 .portrait{max-width:350px;justify-self:start;margin:0}.home-v2027 .hero h1{font-size:clamp(42px,8.5vw,62px)}.home-v2027 .hero-desc{font-size:16px}.home-v2027 .section{padding:48px 0}.home-v2027 .contactbox{padding:25px}.home-v2027 .timeline{padding-left:19px;margin-left:5px}.home-v2027 .job:before{left:-25px}.home-v2027 .current-role{margin-top:18px}}
+@media(max-width:390px){.home-v2027 .brand{font-size:13px}.home-v2027 .navend{gap:6px}.home-v2027 .hero h1{font-size:40px}.home-v2027 .job .job-right{gap:6px}.home-v2027 .job .job-period-right{font-size:10px}}
